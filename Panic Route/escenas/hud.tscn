@@ -145,18 +145,76 @@ corner_radius_bottom_left = 18
 shadow_color = Color(0, 0, 0, 0.75)
 shadow_size = 16
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_instrucciones_card"]
+bg_color = Color(0.024, 0.106, 0.18, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.11, 0.42, 0.56, 0.95)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+shadow_color = Color(0, 0.03, 0.08, 0.75)
+shadow_size = 18
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_exclamacion"]
+bg_color = Color(0.16, 0.92, 0.66, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_check"]
+bg_color = Color(0.11, 0.76, 0.36, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_linea_mint_bg"]
+bg_color = Color(0.08, 0.28, 0.36, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_linea_mint_fill"]
+bg_color = Color(0.16, 0.92, 0.66, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_space_footer"]
+bg_color = Color(0.055, 0.19, 0.29, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16, 0.92, 0.66, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
 [node name="TopBar" type="HBoxContainer" parent="."]
 offset_left = 18.0
 offset_top = 14.0
-offset_right = 880.0
-offset_bottom = 82.0
-theme_override_constants/separation = 14
+offset_right = 885.0
+offset_bottom = 80.0
+theme_override_constants/separation = 10
 
 [node name="PillCiviles" type="PanelContainer" parent="TopBar"]
-custom_minimum_size = Vector2(195, 66)
+custom_minimum_size = Vector2(158, 66)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
@@ -197,7 +255,7 @@ theme_override_font_sizes/font_size = 22
 text = "7 / 7"
 
 [node name="PillTiempo" type="PanelContainer" parent="TopBar"]
-custom_minimum_size = Vector2(185, 66)
+custom_minimum_size = Vector2(168, 66)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
@@ -238,7 +296,7 @@ theme_override_font_sizes/font_size = 22
 text = "00:00"
 
 [node name="PillFuego" type="PanelContainer" parent="TopBar"]
-custom_minimum_size = Vector2(285, 66)
+custom_minimum_size = Vector2(242, 66)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
 
@@ -295,7 +353,7 @@ value = 7.0
 show_percentage = false
 
 [node name="BtnPausaTop" type="Button" parent="TopBar"]
-custom_minimum_size = Vector2(66, 66)
+custom_minimum_size = Vector2(60, 66)
 layout_mode = 2
 focus_mode = 0
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 1)
@@ -305,13 +363,55 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_pausa_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_pausa_hover")
 text = "❚❚"
 
+[node name="PillExtintor" type="PanelContainer" parent="TopBar"]
+visible = false
+custom_minimum_size = Vector2(158, 66)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pill")
+
+[node name="Margin" type="MarginContainer" parent="TopBar/PillExtintor"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="TopBar/PillExtintor/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Icono" type="Label" parent="TopBar/PillExtintor/Margin/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "🧯"
+vertical_alignment = 1
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/PillExtintor/Margin/HBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Subtitulo" type="Label" parent="TopBar/PillExtintor/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.88, 0.98, 1)
+theme_override_font_sizes/font_size = 12
+text = "Extintor [F]"
+
+[node name="CargasExtintor" type="Label" parent="TopBar/PillExtintor/Margin/HBox/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "0 usos"
+
 [node name="WrapControles" type="VBoxContainer" parent="."]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 18.0
-offset_top = -148.0
-offset_right = 210.0
+offset_top = -176.0
+offset_right = 216.0
 offset_bottom = -16.0
 grow_vertical = 0
 theme_override_constants/separation = 0
@@ -406,7 +506,30 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
 theme_override_font_sizes/font_size = 13
-text = "Pausa Táctica"
+text = "Pausa / Salida"
+
+[node name="FilaExtintor" type="HBoxContainer" parent="WrapControles/PanelControles/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Key" type="PanelContainer" parent="WrapControles/PanelControles/Margin/VBox/FilaExtintor"]
+custom_minimum_size = Vector2(54, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_key_badge")
+
+[node name="Lbl" type="Label" parent="WrapControles/PanelControles/Margin/VBox/FilaExtintor/Key"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.96, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "F"
+horizontal_alignment = 1
+
+[node name="Accion" type="Label" parent="WrapControles/PanelControles/Margin/VBox/FilaExtintor"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Usar Extintor"
 
 [node name="WrapDerecha" type="VBoxContainer" parent="."]
 anchors_preset = 1
@@ -587,9 +710,100 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_pausa_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_pausa_hover")
 text = "Continuar"
 
+[node name="BtnSiguienteNivel" type="Button" parent="PanelOverlay/Margin/VBox/Botones"]
+visible = false
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.96, 0.68, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_pausa_btn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_pausa_hover")
+text = "Siguiente Piso ➔"
+
 [node name="BtnReiniciar" type="Button" parent="PanelOverlay/Margin/VBox/Botones"]
 custom_minimum_size = Vector2(120, 38)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_pausa_btn")
 theme_override_styles/hover = SubResource("StyleBoxFlat_pausa_hover")
 text = "Reiniciar"
+
+[node name="PanelDialogoSalida" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -140.0
+offset_right = 240.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_instrucciones_card")
+
+[node name="Margin" type="MarginContainer" parent="PanelDialogoSalida"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PanelDialogoSalida/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TituloSalida" type="Label" parent="PanelDialogoSalida/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.92, 0.66, 1)
+theme_override_font_sizes/font_size = 21
+text = "PUNTO DE ENCUENTRO"
+horizontal_alignment = 1
+
+[node name="MensajeSalida" type="Label" parent="PanelDialogoSalida/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Detalle de salida"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PromptTeclas" type="PanelContainer" parent="PanelDialogoSalida/Margin/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_space_footer")
+
+[node name="LblTeclas" type="Label" parent="PanelDialogoSalida/Margin/VBox/PromptTeclas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.92, 0.66, 1)
+theme_override_font_sizes/font_size = 15
+text = "Presiona [ O ] para SÍ   |   Presiona [ X ] para NO"
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="LblTransicion" type="Label" parent="FadeOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -36.0
+offset_right = 260.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.28, 0.94, 0.78, 1)
+theme_override_font_sizes/font_size = 28
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -9,14 +9,16 @@ extends Node3D
 @onready var obstaculo: NavigationObstacle3D = $NavigationObstacle3D
 
 @export var tiempo_preaviso = 2.0
-@export var radio_quemadura = 1.35
+@export var radio_quemadura = 2.25
 
 var activo = false
 var _t = 0.0
 var _restante_preaviso = 0.0
+var _extinguido = false
 
 
 func _ready():
+	add_to_group("focos_fuego")
 	zona.body_entered.connect(_on_body_entered)
 	if tiempo_preaviso > 0.0:
 		_restante_preaviso = tiempo_preaviso
@@ -73,6 +75,27 @@ func _activar_fuego():
 func _on_body_entered(body: Node3D):
 	if activo:
 		_aplicar_quemadura(body)
+
+
+func extinguir() -> bool:
+	if _extinguido:
+		return false
+	_extinguido = true
+	activo = false
+	base.visible = false
+	llamas.emitting = false
+	chispas.emitting = false
+	humo.emitting = false
+	luz.visible = false
+	obstaculo.avoidance_enabled = false
+	zona.set_deferred("monitoring", false)
+	var escena = get_tree().current_scene
+	if escena != null:
+		var fm = escena.get_node_or_null("FuegoManager")
+		if fm != null and fm.has_method("registrar_extincion"):
+			fm.registrar_extincion(get_parent())
+	queue_free()
+	return true
 
 
 func _aplicar_quemadura(body: Node3D):

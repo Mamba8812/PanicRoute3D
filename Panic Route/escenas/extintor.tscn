@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/extintor.gd" id="1_ext"]
+
+[sub_resource type="SphereShape3D" id="Shape_recoger"]
+radius = 1.35
+
+[sub_resource type="CylinderMesh" id="TanqueMesh"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.78
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="MatRojoExtintor"]
+albedo_color = Color(0.88, 0.09, 0.08, 1)
+metallic = 0.35
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.55, 0.04, 0.03, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="SphereMesh" id="DomoMesh"]
+radius = 0.2
+height = 0.22
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CylinderMesh" id="EtiquetaBandaMesh"]
+top_radius = 0.206
+bottom_radius = 0.206
+height = 0.22
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="MatBlancoBanda"]
+albedo_color = Color(0.95, 0.97, 1, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="ValvulaMesh"]
+top_radius = 0.06
+bottom_radius = 0.07
+height = 0.2
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="MatMetalOscuro"]
+albedo_color = Color(0.15, 0.17, 0.2, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="ManijaMesh"]
+size = Vector3(0.06, 0.06, 0.28)
+
+[sub_resource type="CylinderMesh" id="BoquillaMesh"]
+top_radius = 0.045
+bottom_radius = 0.09
+height = 0.24
+radial_segments = 10
+
+[sub_resource type="TorusMesh" id="AroSueloMesh"]
+inner_radius = 0.58
+outer_radius = 0.72
+
+[sub_resource type="StandardMaterial3D" id="MatAroBrillo"]
+albedo_color = Color(0.2, 0.88, 1, 1)
+emission_enabled = true
+emission = Color(0.15, 0.85, 1, 1)
+emission_energy_multiplier = 1.8
+
+[node name="Extintor" type="Area3D" groups=["extintores"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ext")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Shape_recoger")
+
+[node name="AroSuelo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("AroSueloMesh")
+surface_material_override/0 = SubResource("MatAroBrillo")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Tanque" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("TanqueMesh")
+surface_material_override/0 = SubResource("MatRojoExtintor")
+
+[node name="Domo" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.84, 0)
+mesh = SubResource("DomoMesh")
+surface_material_override/0 = SubResource("MatRojoExtintor")
+
+[node name="BandaBlanca" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("EtiquetaBandaMesh")
+surface_material_override/0 = SubResource("MatBlancoBanda")
+
+[node name="Valvula" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("ValvulaMesh")
+surface_material_override/0 = SubResource("MatMetalOscuro")
+
+[node name="Manija" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.08, -0.1)
+mesh = SubResource("ManijaMesh")
+surface_material_override/0 = SubResource("MatMetalOscuro")
+
+[node name="Boquilla" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.866025, 0, 0.866025, 0.5, 0, 0.94, 0.22)
+mesh = SubResource("BoquillaMesh")
+surface_material_override/0 = SubResource("MatMetalOscuro")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+light_color = Color(0.25, 0.88, 1, 1)
+light_energy = 1.6
+omni_range = 4.2
+
+[node name="Etiqueta" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(0.32, 0.94, 1, 1)
+outline_modulate = Color(0.05, 0.08, 0.14, 1)
+text = "🧯 EXTINTOR"
+font_size = 38
+outline_size = 12

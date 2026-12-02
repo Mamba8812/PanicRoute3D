@@ -307,6 +307,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 2.4, 5.75)
 
 [node name="GameManager" type="Node" parent="." unique_id=1628404825]
 script = ExtResource("7_gm")
+nombre_nivel = "Piso 1"
+min_rescatados = 5
+siguiente_nivel = "res://escenas/nivel2.tscn"
+texto_transicion = "SUBIENDO AL PISO 2..."
+mapa_tamano = Vector2(40, 28)
 
 [node name="HUD" parent="." unique_id=309082959 instance=ExtResource("6_hud")]
 
@@ -399,9 +404,15 @@ size = Vector3(4.72832, 4.2, 0.2)
 material = SubResource("ParedMat")
 
 [node name="Muro_NorteRow_5" type="CSGBox3D" parent="NavigationRegion3D/Paredes" unique_id=1034412243]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.15, 1.5, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.925, 1.5, -6)
 use_collision = true
-size = Vector3(9.7, 4.2, 0.2)
+size = Vector3(7.25, 4.2, 0.2)
+material = SubResource("ParedMat")
+
+[node name="Muro_NorteRow_5B" type="CSGBox3D" parent="NavigationRegion3D/Paredes" unique_id=1034412244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.725, 1.5, -6)
+use_collision = true
+size = Vector3(0.55, 4.2, 0.2)
 material = SubResource("ParedMat")
 
 [node name="Div_N_1" type="CSGBox3D" parent="NavigationRegion3D/Paredes" unique_id=2109480625]
@@ -544,7 +555,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -12)
 
 [node name="Planta6" parent="NavigationRegion3D/Muebles" unique_id=1370533201 instance=ExtResource("14_planta")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.8, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0, -5.3)
 
 [node name="Node2D" parent="NavigationRegion3D/Muebles" unique_id=57332503 instance=ExtResource("25_8qufa")]
 transform = Transform3D(-3.4969112e-08, 0, 0.8, 0, 0.8, 0, -0.8, 0, -3.4969112e-08, -11, 0, 0)
@@ -832,6 +843,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.89
 [node name="MarcoPuerta12" parent="NavigationRegion3D/Muebles" unique_id=2027157060 instance=ExtResource("36_imu58")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.9151468, 0, -2)
 
+[node name="MarcoPuerta13" parent="NavigationRegion3D/Muebles" unique_id=2027157061 instance=ExtResource("36_imu58")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.5, 0, -6)
+
 [node name="BookcaseBooks" type="MeshInstance3D" parent="NavigationRegion3D/Muebles" unique_id=1074454254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9330411, 0.018219477, -13.597474)
 mesh = ExtResource("35_fbxix")
@@ -852,7 +866,7 @@ surface_material_override/10 = SubResource("StandardMaterial3D_nfesi")
 surface_material_override/12 = SubResource("StandardMaterial3D_uqurw")
 
 [node name="BookcaseBooks5" type="MeshInstance3D" parent="NavigationRegion3D/Muebles" unique_id=783786388]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.87292, 0.018219477, -5.407941)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0.018219477, -5.407941)
 mesh = ExtResource("35_fbxix")
 surface_material_override/0 = SubResource("StandardMaterial3D_fbxix")
 surface_material_override/1 = SubResource("StandardMaterial3D_ri3aj")
@@ -980,6 +994,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.13
 [node name="puerta12" parent="Puertas" unique_id=1168968292 instance=ExtResource("35_darab")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.146, 1.5, -2)
 
+[node name="puerta13" parent="Puertas" unique_id=1168968293 instance=ExtResource("35_darab")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.73, 1.5, -6)
+
 [node name="FuegoManager" type="Node" parent="." unique_id=705206260 node_paths=PackedStringArray("punto_inicial")]
 script = ExtResource("8_fm")
 punto_inicial = NodePath("Punto_Cocina")
@@ -990,7 +1007,7 @@ script = ExtResource("9_pf")
 vecinos = Array[NodePath]([NodePath("../Punto_CorredorN1")])
 
 [node name="Punto_CorredorN1" type="Marker3D" parent="FuegoManager" unique_id=122061183]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0, -4)
 script = ExtResource("9_pf")
 vecinos = Array[NodePath]([NodePath("../Punto_OfficeNC"), NodePath("../Punto_CorredorN2"), NodePath("../Punto_CorredorNO")])
 

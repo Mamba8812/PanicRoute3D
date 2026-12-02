@@ -3,7 +3,7 @@ extends CharacterBody3D
 enum Estado { ESPERANDO, SIGUIENDO, EVACUADO, ELIMINADO }
 
 @export var objetivo: Node3D
-@export var rapidez = 3.7
+@export var rapidez = 3.85
 @export var distancia_parada = 1.15
 @export var radio_separacion = 0.7
 
@@ -13,6 +13,7 @@ enum Estado { ESPERANDO, SIGUIENDO, EVACUADO, ELIMINADO }
 @onready var icono_alerta: Node3D = get_node_or_null("IconoAlerta")
 
 var estado = Estado.ESPERANDO
+var rastro: Array[Vector3] = []
 var _tiempo_atascado = 0.0
 var _tiempo_desatasco = 0.0
 var _pos_anterior = Vector3.ZERO
@@ -20,6 +21,7 @@ var _pos_anterior = Vector3.ZERO
 
 func _ready():
 	_pos_anterior = global_position
+	rastro.append(global_position)
 	if zona_recogida != null:
 		zona_recogida.body_entered.connect(_on_zona_recogida_body_entered)
 
@@ -80,6 +82,11 @@ func _physics_process(delta):
 			velocity.x = 0.0
 			velocity.z = 0.0
 			anim.play("idle")
+			if icono_alerta != null and icono_alerta.visible:
+				var t_anim := Time.get_ticks_msec() * 0.006
+				icono_alerta.position.y = 2.65 + sin(t_anim) * 0.2
+				var s := 1.0 + sin(t_anim * 1.3) * 0.12
+				icono_alerta.scale = Vector3(s, s, s)
 
 		Estado.SIGUIENDO:
 			if not is_instance_valid(objetivo):
@@ -92,7 +99,9 @@ func _physics_process(delta):
 				return
 
 			var distancia = _distancia_plana(global_position, objetivo.global_position)
-			if distancia <= distancia_parada:
+			var linea_libre := _tiene_linea_de_vista(objetivo.global_position)
+
+			if distancia <= distancia_parada and linea_libre:
 				_tiempo_atascado = 0.0
 				var sep = _fuerza_separacion()
 				velocity.x = sep.x
@@ -102,30 +111,64 @@ func _physics_process(delta):
 				else:
 					anim.play("idle")
 			else:
-				var destino = objetivo.global_position
-				# Si está cerca (< 3.5 m) o en modo desatasco, seguir directo al líder para no quedarse pegado a waypoints de muebles
-				if _tiempo_desatasco <= 0.0 and distancia > 3.5 and nav_agent != null and NavigationServer3D.map_get_iteration_id(nav_agent.get_navigation_map()) > 0:
-					nav_agent.target_position = objetivo.global_position
-					if not nav_agent.is_navigation_finished():
-						destino = nav_agent.get_next_path_position()
-
-				var rapidez_actual = rapidez * (1.3 if distancia > 3.2 else 1.0)
+				var destino := _calcular_destino_seguimiento(linea_libre)
+				var rapidez_actual = rapidez * (1.35 if distancia > 3.0 or _tiempo_desatasco > 0.0 else 1.0)
 				_ir_a(destino, rapidez_actual)
 
-				# Detección de atasco contra muebles o esquinas
+				# Detección de atasco contra paredes, marcos de puertas o muebles
 				var avance = _distancia_plana(global_position, _pos_anterior)
 				if avance < rapidez_actual * delta * 0.35 or is_on_wall():
 					_tiempo_atascado += delta
-					if is_on_wall():
-						_deslizar_obstaculo(objetivo.global_position, rapidez_actual)
-					if _tiempo_atascado > 0.45:
-						_tiempo_desatasco = 0.45
+					if is_on_wall() and _tiempo_desatasco <= 0.0:
+						_deslizar_obstaculo(destino, rapidez_actual)
+					if _tiempo_atascado > 0.35:
+						_tiempo_desatasco = 0.85
 						_tiempo_atascado = 0.0
 				else:
 					_tiempo_atascado = max(0.0, _tiempo_atascado - delta * 2.0)
 
 	_pos_anterior = global_position
 	move_and_slide()
+
+	if rastro.is_empty() or _distancia_plana(global_position, rastro[-1]) >= 0.45:
+		rastro.append(global_position)
+		if rastro.size() > 45:
+			rastro.pop_front()
+
+
+func _calcular_destino_seguimiento(linea_libre: bool) -> Vector3:
+	if linea_libre or _tiempo_desatasco > 0.0:
+		if _tiempo_desatasco > 0.0 and "rastro" in objetivo and not objetivo.rastro.is_empty():
+			for i in range(objetivo.rastro.size() - 1, -1, -1):
+				var p: Vector3 = objetivo.rastro[i]
+				if _distancia_plana(global_position, p) > 0.6:
+					return p
+		return objetivo.global_position
+
+	if "rastro" in objetivo and not objetivo.rastro.is_empty():
+		for i in range(objetivo.rastro.size() - 1, -1, -1):
+			var p_rastro: Vector3 = objetivo.rastro[i]
+			if _distancia_plana(global_position, p_rastro) > 0.45 and _tiene_linea_de_vista(p_rastro):
+				return p_rastro
+
+	if nav_agent != null and NavigationServer3D.map_get_iteration_id(nav_agent.get_navigation_map()) > 0:
+		nav_agent.target_position = objetivo.global_position
+		if not nav_agent.is_navigation_finished():
+			return nav_agent.get_next_path_position()
+
+	return objetivo.global_position
+
+
+func _tiene_linea_de_vista(meta: Vector3) -> bool:
+	var space = get_world_3d().direct_space_state
+	if space == null:
+		return true
+	var origen_ray := global_position + Vector3(0, 0.85, 0)
+	var destino_ray := meta + Vector3(0, 0.85, 0)
+	var query := PhysicsRayQueryParameters3D.create(origen_ray, destino_ray, 1)
+	query.exclude = [get_rid()]
+	var hit := space.intersect_ray(query)
+	return hit.is_empty()
 
 
 func _deslizar_obstaculo(meta: Vector3, vel: float):
