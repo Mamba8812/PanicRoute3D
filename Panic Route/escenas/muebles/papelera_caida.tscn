@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[sub_resource type="CylinderMesh" id="PapeleraMesh"]
+top_radius = 0.2
+bottom_radius = 0.16
+height = 0.46
+radial_segments = 14
+
+[sub_resource type="StandardMaterial3D" id="PapeleraMat"]
+albedo_color = Color(0.18, 0.42, 0.24, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="HojaMesh"]
+size = Vector3(0.22, 0.004, 0.29)
+
+[sub_resource type="SphereMesh" id="BolaPapelMesh"]
+radius = 0.06
+height = 0.11
+radial_segments = 6
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="PapelMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.88
+
+[node name="PapeleraCaida" type="Node3D"]
+
+[node name="Cesto" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.08, -0.997, 0, 0.997, 0.08, 0, 0.19, 0)
+mesh = SubResource("PapeleraMesh")
+surface_material_override/0 = SubResource("PapeleraMat")
+
+[node name="Hoja1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.86, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86, 0.18, 0.012, -0.36)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelMat")
+
+[node name="Hoja2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, -0.86, 0, 1, 0, 0.86, 0, 0.5, -0.15, 0.014, -0.48)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelMat")
+
+[node name="Bola1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.04, 0.055, -0.32)
+cast_shadow = 0
+mesh = SubResource("BolaPapelMesh")
+surface_material_override/0 = SubResource("PapelMat")
+
+[node name="Bola2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0.055, -0.28)
+cast_shadow = 0
+mesh = SubResource("BolaPapelMesh")
+surface_material_override/0 = SubResource("PapelMat")

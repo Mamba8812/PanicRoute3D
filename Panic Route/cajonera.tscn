@@ -6,13 +6,17 @@
 size = Vector3(1.6, 1.2, 0.75)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vwom"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.54, 0.38, 0.25, 1)
+roughness = 0.68
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_028rc"]
-albedo_color = Color(0.9096763, 0.6748496, 0, 1)
+albedo_color = Color(0.32, 0.28, 0.24, 1)
+metallic = 0.35
+roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ektiu"]
-albedo_color = Color(0.2790934, 0.19558872, 0.18067715, 1)
+albedo_color = Color(0.38, 0.26, 0.17, 1)
+roughness = 0.72
 
 [node name="Node3D" type="StaticBody3D" unique_id=722338398]
 

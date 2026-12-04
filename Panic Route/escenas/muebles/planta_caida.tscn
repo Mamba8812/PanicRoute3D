@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://Models/OBJ format/Houseplant_1.obj" id="1_plant"]
+
+[sub_resource type="StandardMaterial3D" id="MacetaMat"]
+albedo_color = Color(0.62, 0.35, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="TierraMat"]
+albedo_color = Color(0.2, 0.12, 0.08, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="HojaMat"]
+albedo_color = Color(0.22, 0.48, 0.19, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="TierraDerramadaMesh"]
+top_radius = 0.35
+bottom_radius = 0.55
+height = 0.06
+radial_segments = 12
+
+[node name="PlantaCaida" type="Node3D"]
+
+[node name="PlantaMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.4, 0, 0, 0, 0.1, -1.396, 0, 1.396, 0.1, 0, 0.28, 0.35)
+mesh = ExtResource("1_plant")
+surface_material_override/0 = SubResource("MacetaMat")
+surface_material_override/1 = SubResource("TierraMat")
+surface_material_override/2 = SubResource("HojaMat")
+
+[node name="TierraDerramada" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 1.35, 0, 0.03, -0.25)
+mesh = SubResource("TierraDerramadaMesh")
+surface_material_override/0 = SubResource("TierraMat")

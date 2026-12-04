@@ -6,9 +6,12 @@
 size = Vector3(1, 2.503662, 0.76226807)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_028rc"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.28, 0.21, 0.17, 1)
+roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlqiu"]
+albedo_color = Color(0.16, 0.22, 0.33, 1)
+roughness = 0.85
 
 [node name="silla" type="StaticBody3D" unique_id=115507304]
 

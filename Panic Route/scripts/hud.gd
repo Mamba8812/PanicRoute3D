@@ -19,9 +19,14 @@ extends CanvasLayer
 @onready var panel_overlay: PanelContainer = $PanelOverlay
 @onready var lbl_titulo: Label = $PanelOverlay/Margin/VBox/Titulo
 @onready var lbl_detalle: Label = $PanelOverlay/Margin/VBox/Detalle
+@onready var box_opciones_pausa: Control = $PanelOverlay/Margin/VBox/BoxOpcionesPausa
+@onready var chk_saltar_paneos: CheckButton = $PanelOverlay/Margin/VBox/BoxOpcionesPausa/ChkSaltarPaneos
 @onready var btn_continuar: Button = $PanelOverlay/Margin/VBox/Botones/BtnContinuar
 @onready var btn_siguiente_nivel: Button = $PanelOverlay/Margin/VBox/Botones/BtnSiguienteNivel
 @onready var btn_reiniciar: Button = $PanelOverlay/Margin/VBox/Botones/BtnReiniciar
+@onready var panel_saltar_paneo: PanelContainer = $PanelSaltarPaneo
+@onready var btn_saltar_paneo: Button = $PanelSaltarPaneo/Margin/HBox/BtnSaltarPaneo
+@onready var chk_omitir_siempre: CheckButton = $PanelSaltarPaneo/Margin/HBox/ChkOmitirSiempre
 @onready var panel_dialogo_salida: PanelContainer = $PanelDialogoSalida
 @onready var lbl_titulo_salida: Label = $PanelDialogoSalida/Margin/VBox/TituloSalida
 @onready var lbl_mensaje_salida: Label = $PanelDialogoSalida/Margin/VBox/MensajeSalida
@@ -42,11 +47,19 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	panel_overlay.visible = false
 	panel_dialogo_salida.visible = false
+	panel_saltar_paneo.visible = false
 	btn_siguiente_nivel.visible = false
 	btn_continuar.pressed.connect(_on_continuar)
 	btn_siguiente_nivel.pressed.connect(_on_siguiente_nivel)
 	btn_reiniciar.pressed.connect(_on_reiniciar)
 	btn_pausa_top.pressed.connect(_on_continuar)
+	btn_saltar_paneo.pressed.connect(_on_saltar_paneo)
+	chk_saltar_paneos.toggled.connect(_on_toggle_saltar_paneos)
+	chk_omitir_siempre.toggled.connect(_on_toggle_omitir_siempre)
+	var cfg = _obtener_config()
+	if cfg != null and cfg.has_signal("config_cambiada"):
+		cfg.config_cambiada.connect(_sincronizar_opcion_paneo)
+	_sincronizar_opcion_paneo()
 	minimapa_canvas.draw.connect(_dibujar_minimapa)
 
 	# Fade-in suave desde negro al entrar al nivel
@@ -67,7 +80,7 @@ func _ready():
 		_gm.pausa_cambiada.connect(_on_pausa_cambiada)
 		_gm.partida_terminada.connect(_on_partida_terminada)
 		if _gm.has_signal("paneo_paso_cambiado"):
-			_gm.paneo_paso_cambiado.connect(_mostrar_alerta)
+			_gm.paneo_paso_cambiado.connect(_on_paneo_paso_cambiado)
 		if _gm.has_signal("paneo_terminado"):
 			_gm.paneo_terminado.connect(_on_paneo_terminado)
 		if _gm.has_signal("jugador_en_salida_cambiado"):
@@ -93,6 +106,10 @@ func _ready():
 	var tiene_extintores := not get_tree().get_nodes_in_group("extintores").is_empty()
 	pill_extintor.visible = tiene_extintores
 	fila_extintor.visible = tiene_extintores
+
+	var cam_activa := get_viewport().get_camera_3d()
+	var salto_escena := cam_activa != null and bool(cam_activa.get("saltar_paneo_inicial"))
+	panel_saltar_paneo.visible = _gm != null and bool(_gm.get("en_paneo")) and not _debe_saltar_paneos() and not salto_escena
 
 
 func _cachear_paredes_minimapa():
@@ -253,7 +270,13 @@ func _on_estado_actualizado(rescatados: int, eliminados: int, total: int, salud:
 	lbl_tiempo.text = "%02d:%02d" % [mins, segs]
 
 
+func _on_paneo_paso_cambiado(icono: String, texto: String, color_icono: Color):
+	panel_saltar_paneo.visible = true
+	_mostrar_alerta(icono, texto, color_icono)
+
+
 func _on_paneo_terminado():
+	panel_saltar_paneo.visible = false
 	var min_req := int(_gm.get("min_rescatados")) if _gm != null else 5
 	var tot := int(_gm.get("total_civiles")) if _gm != null else 7
 	var nom: String = str(_gm.get("nombre_nivel")) if _gm != null else "Piso 1"
@@ -315,6 +338,8 @@ func _on_transicion_siguiente_nivel(ruta_escena: String, titulo: String):
 
 func _on_pausa_cambiada(en_pausa: bool):
 	panel_overlay.visible = en_pausa
+	box_opciones_pausa.visible = true
+	_sincronizar_opcion_paneo()
 	btn_continuar.visible = true
 	btn_siguiente_nivel.visible = false
 	lbl_titulo.text = "PAUSA TÁCTICA"
@@ -323,6 +348,8 @@ func _on_pausa_cambiada(en_pausa: bool):
 
 func _on_partida_terminada(victoria: bool, motivo: String, rescatados: int, eliminados: int, total: int, tiempo: float):
 	panel_overlay.visible = true
+	panel_saltar_paneo.visible = false
+	box_opciones_pausa.visible = false
 	btn_continuar.visible = false
 	var hay_siguiente: bool = victoria and _gm != null and str(_gm.get("siguiente_nivel")) != ""
 	btn_siguiente_nivel.visible = hay_siguiente
@@ -348,3 +375,39 @@ func _on_siguiente_nivel():
 func _on_reiniciar():
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _obtener_config() -> Node:
+	return get_node_or_null("/root/ConfigJuego")
+
+
+func _debe_saltar_paneos() -> bool:
+	var cfg := _obtener_config()
+	return cfg != null and bool(cfg.get("saltar_paneos"))
+
+
+func _sincronizar_opcion_paneo():
+	var valor := _debe_saltar_paneos()
+	chk_saltar_paneos.set_pressed_no_signal(valor)
+	chk_omitir_siempre.set_pressed_no_signal(valor)
+
+
+func _on_saltar_paneo():
+	if _gm != null and _gm.has_method("saltar_paneo_actual"):
+		_gm.saltar_paneo_actual()
+		return
+	var cam = get_viewport().get_camera_3d()
+	if cam != null and cam.has_method("saltar_paneo"):
+		cam.saltar_paneo()
+
+
+func _on_toggle_saltar_paneos(activado: bool):
+	var cfg := _obtener_config()
+	if cfg != null and cfg.has_method("set_saltar_paneos"):
+		cfg.set_saltar_paneos(activado)
+
+
+func _on_toggle_omitir_siempre(activado: bool):
+	_on_toggle_saltar_paneos(activado)
+	if activado:
+		_on_saltar_paneo()

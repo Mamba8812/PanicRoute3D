@@ -31,6 +31,7 @@ var jugador_en_salida = false
 var confirmando_salida = false
 var mostrando_alerta_insuficiente = false
 var en_transicion = false
+var _ignorar_pausa_frame: int = -1
 
 
 func _ready():
@@ -49,11 +50,7 @@ func _process(delta):
 
 	if en_paneo:
 		if Input.is_action_just_pressed("pausa"):
-			var cam = get_viewport().get_camera_3d()
-			if cam != null and cam.has_method("saltar_paneo"):
-				cam.saltar_paneo()
-			else:
-				terminar_paneo()
+			saltar_paneo_actual()
 		return
 
 	if confirmando_salida:
@@ -68,7 +65,7 @@ func _process(delta):
 			cerrar_alerta_insuficiente()
 		return
 
-	if Input.is_action_just_pressed("pausa"):
+	if Input.is_action_just_pressed("pausa") and Engine.get_process_frames() != _ignorar_pausa_frame:
 		if jugador_en_salida:
 			intentar_terminar_en_salida()
 		else:
@@ -84,10 +81,21 @@ func notificar_paso_paneo(icono: String, texto: String, color: Color):
 	paneo_paso_cambiado.emit(icono, texto, color)
 
 
+func saltar_paneo_actual():
+	if not en_paneo:
+		return
+	var cam = get_viewport().get_camera_3d()
+	if cam != null and cam.has_method("saltar_paneo"):
+		cam.saltar_paneo()
+	else:
+		terminar_paneo()
+
+
 func terminar_paneo():
 	if not en_paneo:
 		return
 	en_paneo = false
+	_ignorar_pausa_frame = Engine.get_process_frames()
 	get_tree().paused = false
 	paneo_terminado.emit()
 

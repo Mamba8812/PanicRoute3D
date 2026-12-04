@@ -3,10 +3,12 @@
 [ext_resource type="ArrayMesh" uid="uid://bhv3o02vqlt81" path="res://Models/OBJ format/Couch_Large1.obj" id="1_64a6s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mff1"]
-albedo_color = Color(0.36748388, 0.36748388, 0.36748388, 1)
+albedo_color = Color(0.45, 0.44, 0.43, 1)
+roughness = 0.88
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_028rc"]
-albedo_color = Color(0.5176471, 0.5176471, 0.5176471, 1)
+albedo_color = Color(0.54, 0.53, 0.51, 1)
+roughness = 0.88
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e5pja"]
 size = Vector3(2.4, 1.5, 1.1)

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/alarma_roja.gd" id="1_al"]
+
 [sub_resource type="BoxMesh" id="CajaAlarmaMesh"]
 size = Vector3(0.28, 0.36, 0.16)
 
@@ -10,6 +12,7 @@ emission = Color(1, 0.12, 0.16, 1)
 emission_energy_multiplier = 2.2
 
 [node name="AlarmaRoja" type="Node3D"]
+script = ExtResource("1_al")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 mesh = SubResource("CajaAlarmaMesh")

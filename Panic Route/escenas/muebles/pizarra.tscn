@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="MarcoMesh"]
+size = Vector3(2.2, 1.25, 0.06)
+
+[sub_resource type="BoxMesh" id="TableroMesh"]
+size = Vector3(2.06, 1.12, 0.07)
+
+[sub_resource type="BoxMesh" id="LineaMesh"]
+size = Vector3(0.75, 0.04, 0.08)
+
+[sub_resource type="BoxMesh" id="BarraGrafMesh"]
+size = Vector3(0.14, 0.38, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="MarcoMat"]
+albedo_color = Color(0.22, 0.24, 0.27, 1)
+metallic = 0.3
+
+[sub_resource type="StandardMaterial3D" id="BlancoMat"]
+albedo_color = Color(0.95, 0.96, 0.97, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="AzulMat"]
+albedo_color = Color(0.16, 0.45, 0.85, 1)
+
+[sub_resource type="StandardMaterial3D" id="RojoMat"]
+albedo_color = Color(0.84, 0.22, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="VerdeMat"]
+albedo_color = Color(0.18, 0.68, 0.36, 1)
+
+[node name="Pizarra" type="Node3D"]
+
+[node name="Marco" type="MeshInstance3D" parent="."]
+mesh = SubResource("MarcoMesh")
+surface_material_override/0 = SubResource("MarcoMat")
+
+[node name="Tablero" type="MeshInstance3D" parent="."]
+mesh = SubResource("TableroMesh")
+surface_material_override/0 = SubResource("BlancoMat")
+
+[node name="Linea1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.3, 0.01)
+mesh = SubResource("LineaMesh")
+surface_material_override/0 = SubResource("AzulMat")
+
+[node name="Linea2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.12, 0.01)
+mesh = SubResource("LineaMesh")
+surface_material_override/0 = SubResource("RojoMat")
+
+[node name="Barra1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.1, 0.01)
+mesh = SubResource("BarraGrafMesh")
+surface_material_override/0 = SubResource("AzulMat")
+
+[node name="Barra2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1.35, 0, 0, 0, 1, 0.44, -0.03, 0.01)
+mesh = SubResource("BarraGrafMesh")
+surface_material_override/0 = SubResource("VerdeMat")
+
+[node name="Barra3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.75, 0, 0, 0, 1, 0.66, -0.15, 0.01)
+mesh = SubResource("BarraGrafMesh")
+surface_material_override/0 = SubResource("RojoMat")

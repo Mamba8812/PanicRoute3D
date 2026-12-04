@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://Models/OBJ format/OfficeChair.obj" id="1_chair"]
+
+[sub_resource type="StandardMaterial3D" id="SillaMetalGris"]
+albedo_color = Color(0.2, 0.21, 0.24, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="SillaNegro"]
+albedo_color = Color(0.11, 0.12, 0.13, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="SillaTelaAzul"]
+albedo_color = Color(0.15, 0.22, 0.35, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="HojaMesh"]
+size = Vector3(0.24, 0.004, 0.31)
+
+[sub_resource type="StandardMaterial3D" id="PapelMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.85
+
+[node name="SillaCaida" type="Node3D"]
+
+[node name="OfficeChair" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.5, 0, 0, 0, 0.12, -1.495, 0, 1.495, 0.12, 0, 0.36, 0.45)
+mesh = ExtResource("1_chair")
+surface_material_override/0 = SubResource("SillaMetalGris")
+surface_material_override/1 = SubResource("SillaNegro")
+surface_material_override/2 = SubResource("SillaTelaAzul")
+
+[node name="HojaA" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.86, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86, -0.45, 0.012, -0.15)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelMat")
+
+[node name="HojaB" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, -0.86, 0, 1, 0, 0.86, 0, 0.5, 0.42, 0.012, 0.25)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelMat")

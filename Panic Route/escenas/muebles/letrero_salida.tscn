@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="CajaMesh"]
+size = Vector3(0.88, 0.34, 0.14)
+
+[sub_resource type="BoxMesh" id="PanelVerdeMesh"]
+size = Vector3(0.8, 0.26, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="CajaMat"]
+albedo_color = Color(0.16, 0.18, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="VerdeLuzMat"]
+albedo_color = Color(0.06, 0.88, 0.45, 1)
+emission_enabled = true
+emission = Color(0.08, 0.96, 0.5, 1)
+emission_energy_multiplier = 1.9
+
+[node name="LetreroSalida" type="Node3D"]
+
+[node name="Caja" type="MeshInstance3D" parent="."]
+mesh = SubResource("CajaMesh")
+surface_material_override/0 = SubResource("CajaMat")
+
+[node name="PanelVerde" type="MeshInstance3D" parent="."]
+mesh = SubResource("PanelVerdeMesh")
+surface_material_override/0 = SubResource("VerdeLuzMat")
+
+[node name="Texto" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.09)
+pixel_size = 0.008
+text = "EXIT ➔"
+font_size = 26
+outline_size = 6

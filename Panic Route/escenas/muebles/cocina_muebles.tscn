@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://c2gs6dop1rfq3"]
+
+[ext_resource type="ArrayMesh" uid="uid://dq5tywx5y4nr" path="res://Models/OBJ format/Kitchen_Fridge.obj" id="1_fridge"]
+[ext_resource type="ArrayMesh" uid="uid://bu1jes7ijumjl" path="res://Models/OBJ format/Kitchen_Oven_Large.obj" id="2_oven"]
+[ext_resource type="ArrayMesh" uid="uid://dykpipm6wmp7w" path="res://Models/OBJ format/Kitchen_Cabinet1.obj" id="3_cab"]
+[ext_resource type="ArrayMesh" uid="uid://t28l35w603ip" path="res://Models/OBJ format/Kitchen_2Drawers.obj" id="4_drw"]
+
+[sub_resource type="StandardMaterial3D" id="BlancoMetalMat"]
+albedo_color = Color(0.88, 0.9, 0.92, 1)
+metallic = 0.2
+roughness = 0.38
+
+[sub_resource type="StandardMaterial3D" id="NegroMat"]
+albedo_color = Color(0.14, 0.15, 0.17, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="AceroMat"]
+albedo_color = Color(0.62, 0.65, 0.68, 1)
+metallic = 0.65
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="MetalOscuroMat"]
+albedo_color = Color(0.24, 0.26, 0.29, 1)
+metallic = 0.55
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="VidrioHornoMat"]
+albedo_color = Color(0.1, 0.12, 0.16, 1)
+metallic = 0.4
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="MaderaCocinaMat"]
+albedo_color = Color(0.64, 0.46, 0.29, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="EncimeraMat"]
+albedo_color = Color(0.84, 0.82, 0.78, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="MicroMesh"]
+size = Vector3(0.52, 0.32, 0.38)
+
+[sub_resource type="StandardMaterial3D" id="MicroMat"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+metallic = 0.35
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="PlatoMesh"]
+top_radius = 0.16
+bottom_radius = 0.12
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="PlatoMat"]
+albedo_color = Color(0.95, 0.95, 0.94, 1)
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="TazaMesh"]
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.1
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="ColEste"]
+size = Vector3(1.1, 1.8, 3.2)
+
+[sub_resource type="BoxShape3D" id="ColSur"]
+size = Vector3(3.6, 1.9490967, 0.9)
+
+[sub_resource type="BoxShape3D" id="ColOeste"]
+size = Vector3(0.9, 1, 1.7)
+
+[node name="CocinaMuebles" type="StaticBody3D" unique_id=1107744]
+
+[node name="Refri" type="MeshInstance3D" parent="." unique_id=1498765541]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.75, 0, 1.1082301)
+mesh = ExtResource("1_fridge")
+surface_material_override/0 = SubResource("BlancoMetalMat")
+surface_material_override/1 = SubResource("NegroMat")
+
+[node name="Horno" type="MeshInstance3D" parent="." unique_id=1738173307]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 5.1093287, 0, -1.3292139)
+mesh = ExtResource("2_oven")
+surface_material_override/0 = SubResource("NegroMat")
+surface_material_override/1 = SubResource("AceroMat")
+surface_material_override/2 = SubResource("AceroMat")
+surface_material_override/3 = SubResource("MetalOscuroMat")
+surface_material_override/4 = SubResource("VidrioHornoMat")
+
+[node name="Gabinete" type="MeshInstance3D" parent="." unique_id=1000495826]
+transform = Transform3D(-5.2453668e-08, 0, -1.2, 0, 1.2, 0, 1.2, 0, -5.2453668e-08, 7.75, 0, -0.192451)
+mesh = ExtResource("3_cab")
+surface_material_override/0 = SubResource("MaderaCocinaMat")
+surface_material_override/1 = SubResource("EncimeraMat")
+
+[node name="BarraSur" type="MeshInstance3D" parent="." unique_id=180946409]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 6.4348397, 0, -1.2962878)
+mesh = ExtResource("4_drw")
+surface_material_override/0 = SubResource("MaderaCocinaMat")
+surface_material_override/1 = SubResource("BlancoMetalMat")
+surface_material_override/2 = SubResource("EncimeraMat")
+
+[node name="BarraOeste" type="MeshInstance3D" parent="." unique_id=772512668]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 3.811471, 0, -1.2860087)
+mesh = ExtResource("4_drw")
+surface_material_override/0 = SubResource("MaderaCocinaMat")
+surface_material_override/1 = SubResource("BlancoMetalMat")
+surface_material_override/2 = SubResource("EncimeraMat")
+
+[node name="Microondas" type="MeshInstance3D" parent="." unique_id=762119376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2829914, 0.5893333, 1.38)
+mesh = SubResource("MicroMesh")
+surface_material_override/0 = SubResource("MicroMat")
+
+[node name="PlatoBarra" type="MeshInstance3D" parent="." unique_id=1241818872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.583469, 1.04, 0.14591688)
+mesh = SubResource("PlatoMesh")
+surface_material_override/0 = SubResource("PlatoMat")
+
+[node name="TazaSuelo" type="MeshInstance3D" parent="." unique_id=772915071]
+transform = Transform3D(0.7, 0.71, 0, -0.71, 0.7, 0, 0, 0, 1, 0.45, 0.055, -0.65)
+cast_shadow = 0
+mesh = SubResource("TazaMesh")
+surface_material_override/0 = SubResource("PlatoMat")
+
+[node name="PlatoSuelo" type="MeshInstance3D" parent="." unique_id=1631924402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0.018, 0.35)
+cast_shadow = 0
+mesh = SubResource("PlatoMesh")
+surface_material_override/0 = SubResource("PlatoMat")
+
+[node name="CollisionEste" type="CollisionShape3D" parent="." unique_id=2088561137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0.9, -0.15)
+shape = SubResource("ColEste")
+
+[node name="CollisionSur" type="CollisionShape3D" parent="." unique_id=163958589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.97454834, -1.4007066)
+shape = SubResource("ColSur")
+
+[node name="CollisionOeste" type="CollisionShape3D" parent="." unique_id=2043807667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.5, 0.65)
+shape = SubResource("ColOeste")

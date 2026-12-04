@@ -3,22 +3,30 @@
 [ext_resource type="ArrayMesh" uid="uid://1jqu80vydhf6" path="res://Models/OBJ format/Computer.obj" id="1_n2s4e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvo1v"]
-albedo_color = Color(0.14509805, 0.28627452, 1, 1)
+albedo_color = Color(0.18, 0.28, 0.42, 1)
+emission_enabled = true
+emission = Color(0.16, 0.28, 0.46, 1)
+emission_energy_multiplier = 0.35
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mft1x"]
-albedo_color = Color(0.1663743, 0.1663743, 0.1663743, 1)
+albedo_color = Color(0.15, 0.16, 0.18, 1)
+roughness = 0.55
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sga6r"]
-albedo_color = Color(0.06224207, 0, 0.0062828544, 1)
+albedo_color = Color(0.1, 0.11, 0.12, 1)
+roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e0fp1"]
-albedo_color = Color(0.93333334, 0.16470589, 0.16470589, 1)
+albedo_color = Color(0.2, 0.21, 0.23, 1)
+roughness = 0.55
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snrvf"]
-albedo_color = Color(0.09911091, 0.09797683, 0.2808773, 1)
+albedo_color = Color(0.14, 0.15, 0.17, 1)
+roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im6ay"]
-albedo_color = Color(0.13105848, 0.1255402, 0.24921063, 1)
+albedo_color = Color(0.17, 0.18, 0.2, 1)
+roughness = 0.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7mff1"]
 size = Vector3(1.2663574, 0.52734375, 1.0786133)

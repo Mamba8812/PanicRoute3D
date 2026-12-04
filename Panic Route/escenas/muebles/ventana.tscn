@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="MarcoVentanaMat"]
+albedo_color = Color(0.22, 0.24, 0.27, 1)
+metallic = 0.25
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="AlfeizarMat"]
+albedo_color = Color(0.72, 0.71, 0.69, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="VidrioNocheMat"]
+transparency = 1
+albedo_color = Color(0.06, 0.11, 0.21, 0.42)
+metallic = 0.55
+roughness = 0.06
+emission_enabled = true
+emission = Color(0.04, 0.08, 0.18, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="BoxMesh" id="MarcoHorizMesh"]
+size = Vector3(2.4, 0.08, 0.24)
+
+[sub_resource type="BoxMesh" id="MarcoVertMesh"]
+size = Vector3(0.08, 1.75, 0.24)
+
+[sub_resource type="BoxMesh" id="ParteluzMesh"]
+size = Vector3(0.05, 1.62, 0.14)
+
+[sub_resource type="BoxMesh" id="AlfeizarMesh"]
+size = Vector3(2.46, 0.06, 0.3)
+
+[sub_resource type="BoxMesh" id="VidrioMesh"]
+size = Vector3(2.26, 1.62, 0.03)
+
+[node name="Ventana" type="Node3D"]
+
+[node name="MarcoSup" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.835, 0)
+mesh = SubResource("MarcoHorizMesh")
+surface_material_override/0 = SubResource("MarcoVentanaMat")
+
+[node name="MarcoInf" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.835, 0)
+mesh = SubResource("MarcoHorizMesh")
+surface_material_override/0 = SubResource("MarcoVentanaMat")
+
+[node name="MarcoIzq" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.16, 0, 0)
+mesh = SubResource("MarcoVertMesh")
+surface_material_override/0 = SubResource("MarcoVentanaMat")
+
+[node name="MarcoDer" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.16, 0, 0)
+mesh = SubResource("MarcoVertMesh")
+surface_material_override/0 = SubResource("MarcoVentanaMat")
+
+[node name="Parteluz" type="MeshInstance3D" parent="."]
+mesh = SubResource("ParteluzMesh")
+surface_material_override/0 = SubResource("MarcoVentanaMat")
+
+[node name="Alfeizar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.88, 0)
+mesh = SubResource("AlfeizarMesh")
+surface_material_override/0 = SubResource("AlfeizarMat")
+
+[node name="Vidrio" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("VidrioMesh")
+surface_material_override/0 = SubResource("VidrioNocheMat")

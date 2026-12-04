@@ -7,8 +7,10 @@ extends Camera3D
 @export var suavizado = 4.0
 @export var limite_min = Vector2(-18, -12.5)
 @export var limite_max = Vector2(18, 12.5)
+@export var saltar_paneo_inicial = false
 
 var _en_paneo := true
+var _paneo_construido := false
 var _paradas_paneo: Array[Dictionary] = []
 var _indice_paneo := 0
 var _tiempo_parada := 0.0
@@ -26,7 +28,13 @@ func _ready():
 
 
 func _construir_paneo_inicial():
+	_paneo_construido = true
 	_paradas_paneo.clear()
+	if _debe_saltar_paneos():
+		_enfocar_objetivo_inmediato()
+		_finalizar_paneo()
+		return
+
 	var escena = get_tree().current_scene
 	if escena == null:
 		_finalizar_paneo()
@@ -119,6 +127,25 @@ func _construir_paneo_inicial():
 	_notificar_parada_actual()
 
 
+func _debe_saltar_paneos() -> bool:
+	if saltar_paneo_inicial:
+		return true
+	var cfg = get_node_or_null("/root/ConfigJuego")
+	return cfg != null and bool(cfg.get("saltar_paneos"))
+
+
+func _enfocar_objetivo_inmediato():
+	_distancia_actual = distancia
+	if objetivo != null and is_instance_valid(objetivo):
+		var foco := objetivo.global_position
+		foco.x = clamp(foco.x, limite_min.x, limite_max.x)
+		foco.z = clamp(foco.z, limite_min.y, limite_max.y)
+		_foco_actual = foco
+		look_at_from_position(foco + _distancia_actual, foco)
+	else:
+		global_position = _foco_actual + _distancia_actual
+
+
 func saltar_paneo():
 	if _en_paneo:
 		_finalizar_paneo()
@@ -147,6 +174,8 @@ func _finalizar_paneo():
 
 func _physics_process(delta):
 	if _en_paneo:
+		if not _paneo_construido:
+			return
 		if Input.is_action_just_pressed("pausa"):
 			_finalizar_paneo()
 			return

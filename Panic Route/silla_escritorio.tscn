@@ -2,6 +2,19 @@
 
 [ext_resource type="ArrayMesh" uid="uid://1vd2lerru27l" path="res://Models/OBJ format/OfficeChair.obj" id="1_xt87m"]
 
+[sub_resource type="StandardMaterial3D" id="SillaMetalGris"]
+albedo_color = Color(0.2, 0.21, 0.24, 1)
+metallic = 0.35
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="SillaNegro"]
+albedo_color = Color(0.11, 0.12, 0.13, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="SillaTelaAzul"]
+albedo_color = Color(0.16, 0.22, 0.33, 1)
+roughness = 0.85
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_7mff1"]
 size = Vector3(1, 1.7050781, 1.0244141)
 
@@ -10,6 +23,9 @@ size = Vector3(1, 1.7050781, 1.0244141)
 [node name="OfficeChair" type="MeshInstance3D" parent="." unique_id=305588275]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
 mesh = ExtResource("1_xt87m")
+surface_material_override/0 = SubResource("SillaMetalGris")
+surface_material_override/1 = SubResource("SillaNegro")
+surface_material_override/2 = SubResource("SillaTelaAzul")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1317663337]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86816406, -0.05419922)

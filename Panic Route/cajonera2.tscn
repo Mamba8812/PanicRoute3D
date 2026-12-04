@@ -3,12 +3,17 @@
 [ext_resource type="ArrayMesh" uid="uid://dm63skvhvumi7" path="res://Models/OBJ format/Drawer_5.obj" id="1_cyj4j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_028rc"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.54, 0.38, 0.25, 1)
+roughness = 0.68
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7vwom"]
+albedo_color = Color(0.28, 0.25, 0.22, 1)
+metallic = 0.35
+roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ektiu"]
-albedo_color = Color(0.2784314, 0.19607843, 0.18039216, 1)
+albedo_color = Color(0.38, 0.26, 0.17, 1)
+roughness = 0.72
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7mff1"]
 size = Vector3(1.6, 1.2, 0.75)

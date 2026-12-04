@@ -1,0 +1,104 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxMesh" id="HojaMesh"]
+size = Vector3(0.25, 0.004, 0.33)
+
+[sub_resource type="BoxMesh" id="NotaMesh"]
+size = Vector3(0.11, 0.004, 0.11)
+
+[sub_resource type="BoxMesh" id="CarpetaMesh"]
+size = Vector3(0.29, 0.014, 0.35)
+
+[sub_resource type="CylinderMesh" id="TazaCaidaMesh"]
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.11
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="PapelBlancoMat"]
+albedo_color = Color(0.96, 0.95, 0.92, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="PapelCremaMat"]
+albedo_color = Color(0.89, 0.87, 0.81, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="NotaAmarillaMat"]
+albedo_color = Color(0.96, 0.84, 0.28, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="CarpetaRojaMat"]
+albedo_color = Color(0.68, 0.14, 0.14, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="TazaBlancaMat"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.35
+
+[node name="HojasRegadas" type="Node3D"]
+
+[node name="Hoja1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -0.22, 0.012, 0.08)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelBlancoMat")
+
+[node name="Hoja2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.76, 0, -0.65, 0, 1, 0, 0.65, 0, 0.76, 0.16, 0.014, -0.14)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelCremaMat")
+
+[node name="Hoja3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.42, 0, 0.91, 0, 1, 0, -0.91, 0, -0.42, 0.44, 0.013, 0.24)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelBlancoMat")
+
+[node name="Hoja4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.98, 0.05, -0.18, -0.05, 1, 0.02, 0.18, -0.02, 0.98, -0.4, 0.018, -0.28)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelBlancoMat")
+
+[node name="Hoja5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.28, 0, -0.96, 0, 1, 0, 0.96, 0, 0.28, 0.04, 0.016, 0.32)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelCremaMat")
+
+[node name="Hoja6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.84, 0, 0.54, 0, 1, 0, -0.54, 0, 0.84, -0.56, 0.013, 0.34)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelBlancoMat")
+
+[node name="Hoja7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.62, 0, -0.78, 0, 1, 0, 0.78, 0, 0.62, 0.52, 0.015, -0.36)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelCremaMat")
+
+[node name="Hoja8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.95, 0, -0.31, 0, 1, 0, 0.31, 0, 0.95, -0.08, 0.017, -0.42)
+cast_shadow = 0
+mesh = SubResource("HojaMesh")
+surface_material_override/0 = SubResource("PapelBlancoMat")
+
+[node name="Carpeta" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.86, 0, 0.51, 0, 1, 0, -0.51, 0, 0.86, -0.05, 0.01, -0.02)
+cast_shadow = 0
+mesh = SubResource("CarpetaMesh")
+surface_material_override/0 = SubResource("CarpetaRojaMat")
+
+[node name="Nota" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, -0.44, 0, 1, 0, 0.44, 0, 0.9, 0.24, 0.017, 0.04)
+cast_shadow = 0
+mesh = SubResource("NotaMesh")
+surface_material_override/0 = SubResource("NotaAmarillaMat")
+
+[node name="TazaCaida" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7, 0.71, 0, -0.71, 0.7, 0, 0, 0, 1, 0.34, 0.055, -0.08)
+cast_shadow = 0
+mesh = SubResource("TazaCaidaMesh")
+surface_material_override/0 = SubResource("TazaBlancaMat")

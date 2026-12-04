@@ -3,33 +3,71 @@
 [ext_resource type="ArrayMesh" uid="uid://kjyun4ge4wfj" path="res://Models/OBJ format/Desk.obj" id="1_o72lx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mff1"]
+albedo_color = Color(0.67, 0.49, 0.31, 1)
+roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wh110"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.46, 0.32, 0.2, 1)
+roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hlqiu"]
+albedo_color = Color(0.67, 0.49, 0.31, 1)
+roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_udt4t"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.46, 0.32, 0.2, 1)
+roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ektiu"]
+albedo_color = Color(0.67, 0.49, 0.31, 1)
+roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agtqk"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.46, 0.32, 0.2, 1)
+roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_apxx2"]
+albedo_color = Color(0.67, 0.49, 0.31, 1)
+roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imjgs"]
-albedo_color = Color(0.39607844, 0.28627452, 0.2627451, 1)
+albedo_color = Color(0.46, 0.32, 0.2, 1)
+roughness = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vmhq5"]
-albedo_color = Color(0.61960787, 0.4509804, 0.3019608, 1)
+albedo_color = Color(0.68, 0.5, 0.32, 1)
+roughness = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q5c6p"]
-albedo_color = Color(0.32361087, 0.22897188, 0.14533746, 1)
+albedo_color = Color(0.24, 0.2, 0.17, 1)
+roughness = 0.75
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7mff1"]
 size = Vector3(1.7993774, 1.1009521, 0.830513)
+
+[sub_resource type="BoxMesh" id="PapelDeskMesh"]
+size = Vector3(0.24, 0.008, 0.32)
+
+[sub_resource type="BoxMesh" id="CarpetaDeskMesh"]
+size = Vector3(0.28, 0.016, 0.34)
+
+[sub_resource type="CylinderMesh" id="TazaDeskMesh"]
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.11
+radial_segments = 10
+
+[sub_resource type="StandardMaterial3D" id="PapelDeskMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="CarpetaDeskMat"]
+albedo_color = Color(0.2, 0.35, 0.56, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="TazaDeskMat"]
+albedo_color = Color(0.94, 0.94, 0.94, 1)
+roughness = 0.35
 
 [node name="Node3D" type="StaticBody3D" unique_id=1557948011]
 
@@ -50,3 +88,26 @@ surface_material_override/9 = SubResource("StandardMaterial3D_q5c6p")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1471785289]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.31782532, 0.5515651, 0.28339243)
 shape = SubResource("BoxShape3D_7mff1")
+
+[node name="Papel1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.48, 1.658, 0.34)
+cast_shadow = 0
+mesh = SubResource("PapelDeskMesh")
+surface_material_override/0 = SubResource("PapelDeskMat")
+
+[node name="Papel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.76, 0, -0.65, 0, 1, 0, 0.65, 0, 0.76, 0.62, 1.665, 0.16)
+cast_shadow = 0
+mesh = SubResource("PapelDeskMesh")
+surface_material_override/0 = SubResource("PapelDeskMat")
+
+[node name="Carpeta" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.86, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86, -1.05, 1.66, 0.28)
+cast_shadow = 0
+mesh = SubResource("CarpetaDeskMesh")
+surface_material_override/0 = SubResource("CarpetaDeskMat")
+
+[node name="Taza" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.71, -0.05)
+mesh = SubResource("TazaDeskMesh")
+surface_material_override/0 = SubResource("TazaDeskMat")

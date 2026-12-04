@@ -4,14 +4,14 @@
 size = Vector3(3.3, 0.1, 1.45)
 
 [sub_resource type="StandardMaterial3D" id="MaderaMat"]
-albedo_color = Color(0.54, 0.37, 0.24, 1)
+albedo_color = Color(0.64, 0.46, 0.29, 1)
 roughness = 0.6
 
 [sub_resource type="BoxMesh" id="BaseMesh"]
 size = Vector3(2.1, 0.7, 0.65)
 
 [sub_resource type="StandardMaterial3D" id="MetalMat"]
-albedo_color = Color(0.18, 0.2, 0.26, 1)
+albedo_color = Color(0.17, 0.18, 0.21, 1)
 
 [sub_resource type="BoxMesh" id="AsientoMesh"]
 size = Vector3(0.5, 0.08, 0.5)
@@ -26,10 +26,33 @@ height = 0.42
 radial_segments = 8
 
 [sub_resource type="StandardMaterial3D" id="SillaMat"]
-albedo_color = Color(0.15, 0.22, 0.36, 1)
+albedo_color = Color(0.16, 0.22, 0.33, 1)
 
 [sub_resource type="BoxShape3D" id="ColMesa"]
 size = Vector3(3.3, 0.85, 1.45)
+
+[sub_resource type="BoxMesh" id="PapelMesaMesh"]
+size = Vector3(0.24, 0.008, 0.32)
+
+[sub_resource type="BoxMesh" id="LaptopMesaMesh"]
+size = Vector3(0.38, 0.03, 0.26)
+
+[sub_resource type="CylinderMesh" id="TazaMesaMesh"]
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="PapelMesaMat"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="CarpetaMesaMat"]
+albedo_color = Color(0.65, 0.14, 0.14, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="TazaMesaMat"]
+albedo_color = Color(0.93, 0.93, 0.91, 1)
+roughness = 0.35
 
 [node name="MesaJuntas" type="StaticBody3D"]
 
@@ -44,64 +67,97 @@ mesh = SubResource("BaseMesh")
 surface_material_override/0 = SubResource("MetalMat")
 
 [node name="SillaN1_Asiento" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.44, -0.95)
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -1.02, 0.44, -1.04)
 mesh = SubResource("AsientoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaN1_Resp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.74, -1.18)
+transform = Transform3D(0.94, 0, -0.34, 0, 1, 0, 0.34, 0, 0.94, -1.1, 0.74, -1.26)
 mesh = SubResource("RespaldoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaN1_Pata" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.21, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.02, 0.21, -1.04)
 mesh = SubResource("PataSillaMesh")
 surface_material_override/0 = SubResource("MetalMat")
 
 [node name="SillaN2_Asiento" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.44, -0.95)
+transform = Transform3D(0.86, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86, 1.05, 0.44, -1.08)
 mesh = SubResource("AsientoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaN2_Resp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.74, -1.18)
+transform = Transform3D(0.86, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86, 1.17, 0.74, -1.28)
 mesh = SubResource("RespaldoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaN2_Pata" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.21, -0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.21, -1.08)
 mesh = SubResource("PataSillaMesh")
 surface_material_override/0 = SubResource("MetalMat")
 
 [node name="SillaS1_Asiento" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.44, 0.95)
+transform = Transform3D(0.76, 0, 0.65, 0, 1, 0, -0.65, 0, 0.76, -1.05, 0.44, 1.02)
 mesh = SubResource("AsientoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaS1_Resp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.74, 1.18)
+transform = Transform3D(0.76, 0, 0.65, 0, 1, 0, -0.65, 0, 0.76, -1.2, 0.74, 1.2)
 mesh = SubResource("RespaldoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaS1_Pata" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.21, 0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.21, 1.02)
 mesh = SubResource("PataSillaMesh")
 surface_material_override/0 = SubResource("MetalMat")
 
 [node name="SillaS2_Asiento" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.44, 0.95)
+transform = Transform3D(0.98, 0, -0.18, 0, 1, 0, 0.18, 0, 0.98, 0.92, 0.44, 1.12)
 mesh = SubResource("AsientoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaS2_Resp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.74, 1.18)
+transform = Transform3D(0.98, 0, -0.18, 0, 1, 0, 0.18, 0, 0.98, 0.96, 0.74, 1.35)
 mesh = SubResource("RespaldoMesh")
 surface_material_override/0 = SubResource("SillaMat")
 
 [node name="SillaS2_Pata" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.21, 0.95)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.21, 1.12)
 mesh = SubResource("PataSillaMesh")
 surface_material_override/0 = SubResource("MetalMat")
+
+[node name="PapelMesa1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0.44, 0, 1, 0, -0.44, 0, 0.9, -0.82, 0.795, -0.18)
+cast_shadow = 0
+mesh = SubResource("PapelMesaMesh")
+surface_material_override/0 = SubResource("PapelMesaMat")
+
+[node name="PapelMesa2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.64, 0, -0.77, 0, 1, 0, 0.77, 0, 0.64, -0.45, 0.798, 0.24)
+cast_shadow = 0
+mesh = SubResource("PapelMesaMesh")
+surface_material_override/0 = SubResource("PapelMesaMat")
+
+[node name="CarpetaMesa" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.86, 0, -0.51, 0, 1, 0, 0.51, 0, 0.86, 0.12, 0.796, -0.1)
+cast_shadow = 0
+mesh = SubResource("PapelMesaMesh")
+surface_material_override/0 = SubResource("CarpetaMesaMat")
+
+[node name="LaptopMesa" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 0.85, 0.805, 0.14)
+mesh = SubResource("LaptopMesaMesh")
+surface_material_override/0 = SubResource("MetalMat")
+
+[node name="TazaMesa1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.84, 0.36)
+mesh = SubResource("TazaMesaMesh")
+surface_material_override/0 = SubResource("TazaMesaMat")
+
+[node name="TazaMesa2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.58, 0.84, -0.34)
+mesh = SubResource("TazaMesaMesh")
+surface_material_override/0 = SubResource("TazaMesaMat")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
